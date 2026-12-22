@@ -12,7 +12,9 @@ variables:
   - apk add --no-cache docker-cli-buildx
   - docker version
   - docker buildx version
-  - docker buildx create --use
+  # buildx can't use TLS settings from the environment directly, so wrap them in a context
+  - docker context create ci
+  - docker buildx create --use ci
 
 .loginGitLab: &loginGitLab
   - docker login -u "$CI_REGISTRY_USER" -p "$CI_REGISTRY_PASSWORD" "$CI_REGISTRY"
